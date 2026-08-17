@@ -12,6 +12,7 @@ model-workspace-protocol/
 ├── _core/                             (shared conventions and templates)
 │   ├── CONVENTIONS.md                 (source of truth for all patterns)
 │   ├── placeholder-syntax.md          (how {{VARIABLES}} work)
+│   ├── global-folder.md               (install ICM as machine-wide context)
 │   └── templates/                     (blank starting points for new workspaces)
 └── workspaces/
     ├── script-to-animation/           (content idea -> animated video)
@@ -28,6 +29,7 @@ model-workspace-protocol/
 | Build a new workspace for any domain | `workspaces/workspace-builder/CLAUDE.md` |
 | Read the full MWP specification | `_core/CONVENTIONS.md` |
 | Understand the placeholder system | `_core/placeholder-syntax.md` |
+| Install this as OS-wide context | `_core/global-folder.md` |
 | Use a template for a new workspace | `_core/templates/` |
 
 ## Triggers
@@ -36,6 +38,7 @@ model-workspace-protocol/
 |---------|--------|
 | `setup` | Run onboarding in whatever workspace you are in |
 | `status` | Show pipeline completion for the current workspace |
+| `global` | Read `_core/global-folder.md` and install or explain the machine-wide tree |
 
 ## How It Works
 

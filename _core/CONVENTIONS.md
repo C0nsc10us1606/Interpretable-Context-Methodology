@@ -297,6 +297,27 @@ For non-code workspaces (content writing, course design), this pattern does not 
 
 ---
 
+## Pattern 16: Nested Context Trees
+
+ICM is not limited to one project folder. The same five layers can nest from `$HOME` down through domains and into individual repos, so an agent opened anywhere on the machine still knows where to look -- without loading a whole-life prompt.
+
+The filesystem already walks this way. Claude Code concatenates every `CLAUDE.md` from the directory tree above the working directory, plus `~/.claude/CLAUDE.md` on every session. That walk is the OS-scale Layer 0. It only works if those ancestor files stay routers.
+
+Rules:
+
+1. **Three roots, not one dump.** The protocol clone (`~/.icm`) holds this repo. The identity folder (`~/identity`) holds who you are. The always-on adapter (`~/.claude/CLAUDE.md`) is a pointer table. Do not merge these into a single file, and do not replace `$HOME` with a git checkout of this repo.
+2. **Ancestor CLAUDE.md files are routers.** They map paths. They do not contain voice rules, brand, or conventions. Claude Code loads every ancestor `CLAUDE.md` in full. A fat `~/CLAUDE.md` taxes every session under home.
+3. **Pointers, not imports.** Wrap machine-level paths in backticks so tools that expand `@path` at launch do not pull Layer 3 into every conversation. Agents read those files only when a stage or task asks for them.
+4. **Absolute paths for machine-level sources.** Identity and protocol live outside most project repos. Point at `~/identity/who.md`, not a copied `voice-rules.md` inside each project. Relative paths stay inside a workspace. Absolute paths cross workspace and repo boundaries. This is Pattern 5 at machine scale.
+5. **Closer to cwd wins.** Nested `CLAUDE.md` files concatenate; they do not override. If two routers conflict, the file nearer the working directory is the one to follow. Once you are inside an ICM workspace, follow that workspace. Do not also load sibling workspaces.
+6. **Stop at `$HOME`.** Do not put a `CLAUDE.md` at `/`. Organization-wide policy, if you need it, belongs in the tool's managed file (for Claude Code: `/etc/claude-code/CLAUDE.md`), and that file should also be a router.
+7. **Lazy domain files.** Add `~/work/CLAUDE.md` when `~/work` exists and you actually work there. Do not pre-build an empty tree of life domains.
+8. **Do not commit identity into other people's repos.** Other clones keep their own `CLAUDE.md`. Your identity arrives through `~/.claude/CLAUDE.md`. Project-local personal notes go in `CLAUDE.local.md`, gitignored.
+
+The install guide and copy-ready files live in [`global-folder.md`](global-folder.md) and [`templates/global-folder/`](templates/global-folder/).
+
+---
+
 ## Quality Guardrails
 
 - CONTEXT.md files: under 80 lines

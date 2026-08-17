@@ -38,6 +38,8 @@ The most important conventions for building a new workspace:
 
 - **Shared constants**: Code-producing workspaces define shared constant files (colors, fonts, timing) that all outputs import from. See "Pattern 15: Shared Constants" in `/_core/CONVENTIONS.md`.
 
+- **Nested context trees**: The same five layers can nest from `$HOME` through domains into repos. Ancestor CLAUDE.md files stay routers. See "Pattern 16: Nested Context Trees" in `/_core/CONVENTIONS.md` and `/_core/global-folder.md`.
+
 - **Placeholder syntax**: `{{SCREAMING_SNAKE_CASE}}` for variables. `{{?SECTION}}...{{/SECTION}}` for conditional blocks (whole sections only). See `/_core/placeholder-syntax.md`.
 
 - **Quality rules**: CONTEXT.md under 80 lines, reference files under 200 lines, no em dashes, lowercase-with-hyphens naming.

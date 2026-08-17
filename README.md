@@ -163,6 +163,14 @@ It is worth distinguishing ICM from Anthropic's Model Context Protocol (MCP). MC
 
 Each stage produces an output file. You can edit that file before moving on. The next stage reads whatever you left there.
 
+## Use This as Machine-Wide Context
+
+A workspace is one factory. The same routing can sit at `$HOME` so an agent opened anywhere on the machine still knows where identity, conventions, and pipelines live -- without loading all of that into every session.
+
+Do not paste this repo into `~/.claude/CLAUDE.md`. That file is always loaded. Keep it a router. Clone this repo to `~/.icm`, keep who you are in `~/identity/`, and let Claude Code's directory walk concatenate thin `CLAUDE.md` files from home down to the working directory.
+
+The pattern is [`_core/CONVENTIONS.md`](_core/CONVENTIONS.md) Pattern 16. The install steps and copy-ready files are in [`_core/global-folder.md`](_core/global-folder.md).
+
 ## Available Workspaces
 
 | Workspace | What it does | Stages |
@@ -184,7 +192,7 @@ The pattern transfers to any repeatable multi-step workflow: report generation, 
 
 ## The Conventions
 
-Every workspace follows 15 patterns defined in [`_core/CONVENTIONS.md`](_core/CONVENTIONS.md). These are old ideas -- separation of concerns, one-way dependencies, canonical sources, pipe-and-filter architecture -- applied to the specific problem of structuring context for AI agents.
+Every workspace follows 16 patterns defined in [`_core/CONVENTIONS.md`](_core/CONVENTIONS.md). These are old ideas -- separation of concerns, one-way dependencies, canonical sources, pipe-and-filter architecture -- applied to the specific problem of structuring context for AI agents.
 
 ### Architecture
 
@@ -193,6 +201,7 @@ Every workspace follows 15 patterns defined in [`_core/CONVENTIONS.md`](_core/CO
 - **One-way references** -- If A references B, B does not reference A. Prevents circular dependencies and scales linearly.
 - **Selective section routing** -- CONTEXT.md tables specify which sections of which files to load. Not the whole file. The section you need.
 - **Canonical sources** -- Every piece of information has one home. Other files point there. The moment the same rule exists in two files, they drift.
+- **Nested context trees** -- The same five layers can sit at `$HOME` and nest through domains into repos. Ancestor `CLAUDE.md` files stay routers. Identity lives in one folder. This repo stays a clone, not your home directory. See [`_core/global-folder.md`](_core/global-folder.md).
 
 ### Quality
 
